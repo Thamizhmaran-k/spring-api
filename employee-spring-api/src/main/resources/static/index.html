@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Employee Form</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .form-container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 2rem;
+            font-weight: bold;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        input[type="text"],
+        input[type="email"] {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus {
+            border-color: #007BFF;
+            outline: none;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            margin-top: 2rem;
+        }
+
+        button {
+            flex: 1;
+            padding: 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        button.add {
+            background-color: #007BFF;
+            color: white;
+        }
+
+        button.add:hover {
+            background-color: #0056b3;
+        }
+
+        button.update {
+            background-color: #28a745;
+            color: white;
+        }
+
+        button.update:hover {
+            background-color: #1e7e34;
+        }
+
+        #statusMessage {
+            margin-top: 1.5rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Employee Form</h2>
+        <form id="employeeForm">
+            <div class="form-group">
+                <label for="employeeId">EMP ID:</label>
+                <input type="text" id="employeeId" required>
+            </div>
+            <div class="form-group">
+                <label for="employeeName">EMPLOYEE NAME:</label>
+                <input type="text" id="employeeName" required>
+            </div>
+            <div class="form-group">
+                <label for="employeeEmail">EMAIL:</label>
+                <input type="email" id="employeeEmail" required>
+            </div>
+            <div class="form-group">
+                <label for="location">LOCATION:</label>
+                <input type="text" id="location" required>
+            </div>
+            <div class="buttons-container">
+                <button type="submit" class="add">Add</button>
+                <button type="button" class="update" onclick="alert('Update functionality is not implemented in this example.')">Update</button>
+            </div>
+        </form>
+        <div id="statusMessage"></div>
+    </div>
+
+    <script>
+        const form = document.getElementById('employeeForm');
+        const statusMessage = document.getElementById('statusMessage');
+
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+
+            const employeeData = {
+                employeeId: document.getElementById('employeeId').value,
+                employeeName: document.getElementById('employeeName').value,
+                employeeEmail: document.getElementById('employeeEmail').value,
+                location: document.getElementById('location').value
+            };
+
+            fetch('http://localhost:8080/api/employees', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify(employeeData)
+            })
+            .then(response => {
+                if (response.ok) {
+                    statusMessage.textContent = 'Employee added successfully!';
+                    statusMessage.style.color = 'green';
+                    form.reset();
+                } else {
+                    statusMessage.textContent = 'Failed to add employee. Please try again.';
+                    statusMessage.style.color = 'red';
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                statusMessage.textContent = 'An error occurred. Check the console for details.';
+                statusMessage.style.color = 'red';
+            });
+        });
+    </script>
+</body>
+</html>
